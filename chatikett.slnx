@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="chatikett.Tests/chatikett.Tests.csproj" />
+  <Project Path="chatikett/chatikett.csproj" />
+</Solution>

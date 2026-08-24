@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Barcode Generator";
+}
+
+<h2>KI Assistent Chat:</h2>
+<p>
+    <textarea type="text" rows="3" cols="50" id="messageInput"
+              placeholder="Schreibe hier deine Nachricht..."></textarea>
+</p>
+<button id="sendButton">An KI senden</button>
+
+<div style="margin-top: 1rem;">
+    <p> Hier ist dein Barcode: </p>
+    <img id="barcodeImage" style="display:none; max-width: 100%;" />
+</div>
+
+<script>
+    document.getElementById("sendButton").addEventListener("click", async () => {
+        const message = document.getElementById("messageInput").value;
+
+        const response = await fetch("/Chat/GenerateBarcode", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: message })
+        });
+
+        const data = await response.json();
+        const img = document.getElementById("barcodeImage");
+
+        if (data.imageBase64) {
+            img.src = "data:image/gif;base64," + data.imageBase64;
+            img.style.display = "block";
+        } else {
+            alert(data.barcodeValue);
+        }
+    });
+</script>
